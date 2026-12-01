@@ -3,7 +3,7 @@
 //   2) impor di sini, lalu tambahkan satu entri di QUIZZES dengan id singkat yang belum dipakai.
 // Id dipakai sebagai kunci di database, jadi jangan diubah setelah ada data siswa.
 // Parameter terakhir make() (studentExplain) opsional: peta nomor soal -> HTML pembahasan untuk siswa.
-// Quiz yang mengisinya (sekarang "ind", "snbt", "tka2", "tka3", "tka4", "pu", "pbm", "pbm2", "ppu", "ppu2", "tka7", "tka8", "litinggris", dan "litinggris2") menampilkan pembahasan ke siswa setelah soal itu dijawab.
+// Quiz yang mengisinya (sekarang "ind", "snbt", "tka2", "tka3", "tka4", "pu", "pbm", "pbm2", "ppu", "ppu2", "tka7", "tka8", "litinggris", "litinggris2", dan "tka9") menampilkan pembahasan ke siswa setelah soal itu dijawab.
 // Soal yang memuat rumus atau tabel boleh punya field opsional html dan optionsHtml (lihat questions-snbt.js).
 
 import { QUESTIONS as ING, PASSAGES as ING_PASSAGES } from "./questions-inggris.js";
@@ -20,6 +20,7 @@ import { QUESTIONS as TKA3, EXPLAIN_SISWA as TKA3_EXPLAIN } from "./questions-tk
 import { QUESTIONS as TKA4, EXPLAIN_SISWA as TKA4_EXPLAIN } from "./questions-tka-mat4.js";
 import { QUESTIONS as TKA7, EXPLAIN_SISWA as TKA7_EXPLAIN } from "./questions-tka-mat7.js";
 import { QUESTIONS as TKA8, EXPLAIN_SISWA as TKA8_EXPLAIN } from "./questions-tka-mat8.js";
+import { QUESTIONS as TKA9, EXPLAIN_SISWA as TKA9_EXPLAIN } from "./questions-tka-mat9.js";
 import { QUESTIONS as LIT, PASSAGES as LIT_PASSAGES, EXPLAIN_SISWA as LIT_EXPLAIN } from "./questions-lit-inggris.js";
 import { QUESTIONS as LIT2, PASSAGES as LIT2_PASSAGES, EXPLAIN_SISWA as LIT2_EXPLAIN } from "./questions-lit-inggris2.js";
 import { QUESTIONS as PBM, PASSAGES as PBM_PASSAGES, EXPLAIN_SISWA as PBM_EXPLAIN } from "./questions-pbm.js";
@@ -174,6 +175,15 @@ export const QUIZZES = {
     LIT2,
     LIT2_PASSAGES,
     LIT2_EXPLAIN
+  ),
+  // Pembahasan guru dan siswa sama: field explain tiap soal di questions-tka-mat9.js, diteruskan ke siswa lewat TKA9_EXPLAIN.
+  tka9: make(
+    "tka9",
+    "TKA Matematika 9",
+    "30 soal Latihan TKA Matematika: eksponen, perbandingan dan debit, aritmetika sosial, SPLDV, barisan, fungsi linear, Pythagoras, kesebangunan, bangun ruang, peluang, statistika, dan transformasi geometri. 16 soal pilihan ganda, 7 soal pilihan ganda kompleks (pilih semua yang benar), dan 7 soal pernyataan yang dikerjakan sebagai pilih semua yang benar. Pembahasan tampil setelah kamu menjawab.",
+    TKA9,
+    {},
+    TKA9_EXPLAIN
   ),
 };
 
