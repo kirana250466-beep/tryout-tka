@@ -3,7 +3,7 @@
 //   2) impor di sini, lalu tambahkan satu entri di QUIZZES dengan id singkat yang belum dipakai.
 // Id dipakai sebagai kunci di database, jadi jangan diubah setelah ada data siswa.
 // Parameter terakhir make() (studentExplain) opsional: peta nomor soal -> HTML pembahasan untuk siswa.
-// Quiz yang mengisinya (sekarang "ind", "snbt", "tka2", "tka3", "tka4", "pu", "pbm", "pbm2", "ppu", "ppu2", "tka7", "tka8", "litinggris", "litinggris2", dan "tka9") menampilkan pembahasan ke siswa setelah soal itu dijawab.
+// Quiz yang mengisinya (sekarang "ind", "snbt", "tka2", "tka3", "tka4", "pu", "pbm", "pbm2", "ppu", "ppu2", "tka7", "tka8", "litinggris", "litinggris2", "tka9", dan "tka10") menampilkan pembahasan ke siswa setelah soal itu dijawab.
 // Soal yang memuat rumus atau tabel boleh punya field opsional html dan optionsHtml (lihat questions-snbt.js).
 
 import { QUESTIONS as ING, PASSAGES as ING_PASSAGES } from "./questions-inggris.js";
@@ -21,6 +21,7 @@ import { QUESTIONS as TKA4, EXPLAIN_SISWA as TKA4_EXPLAIN } from "./questions-tk
 import { QUESTIONS as TKA7, EXPLAIN_SISWA as TKA7_EXPLAIN } from "./questions-tka-mat7.js";
 import { QUESTIONS as TKA8, EXPLAIN_SISWA as TKA8_EXPLAIN } from "./questions-tka-mat8.js";
 import { QUESTIONS as TKA9, EXPLAIN_SISWA as TKA9_EXPLAIN } from "./questions-tka-mat9.js";
+import { QUESTIONS as TKA10, EXPLAIN_SISWA as TKA10_EXPLAIN } from "./questions-tka-mat10.js";
 import { QUESTIONS as LIT, PASSAGES as LIT_PASSAGES, EXPLAIN_SISWA as LIT_EXPLAIN } from "./questions-lit-inggris.js";
 import { QUESTIONS as LIT2, PASSAGES as LIT2_PASSAGES, EXPLAIN_SISWA as LIT2_EXPLAIN } from "./questions-lit-inggris2.js";
 import { QUESTIONS as PBM, PASSAGES as PBM_PASSAGES, EXPLAIN_SISWA as PBM_EXPLAIN } from "./questions-pbm.js";
@@ -184,6 +185,15 @@ export const QUIZZES = {
     TKA9,
     {},
     TKA9_EXPLAIN
+  ),
+  // Pembahasan guru dan siswa sama: field explain tiap soal di questions-tka-mat10.js, diteruskan ke siswa lewat TKA10_EXPLAIN.
+  tka10: make(
+    "tka10",
+    "TKA Matematika 10",
+    "30 soal Latihan TKA Matematika SMP/MTs Kelas IX: diskon bertingkat, skala, KPK, notasi ilmiah, perbandingan, bentuk akar, aljabar, SPLDV, fungsi linear, pola bilangan, Pythagoras, kesebangunan, bangun datar dan bangun ruang, statistika, dan peluang. 20 soal pilihan ganda dan 10 soal pilihan ganda kompleks (No. 21 sampai 30, pilih semua yang benar). Pembahasan tampil setelah kamu menjawab.",
+    TKA10,
+    {},
+    TKA10_EXPLAIN
   ),
 };
 
