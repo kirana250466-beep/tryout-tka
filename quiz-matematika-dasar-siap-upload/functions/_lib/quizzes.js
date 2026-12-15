@@ -3,7 +3,7 @@
 //   2) impor di sini, lalu tambahkan satu entri di QUIZZES dengan id singkat yang belum dipakai.
 // Id dipakai sebagai kunci di database, jadi jangan diubah setelah ada data siswa.
 // Parameter terakhir make() (studentExplain) opsional: peta nomor soal -> HTML pembahasan untuk siswa.
-// Quiz yang mengisinya (sekarang "ind", "snbt", "tka2", "tka3", "tka4", "pu", "pbm", "pbm2", "ppu", "ppu2", "tka7", "tka8", "litinggris", "litinggris2", "tka9", "tka10", "tka11", dan "tka12") menampilkan pembahasan ke siswa setelah soal itu dijawab.
+// Quiz yang mengisinya (sekarang "ind", "snbt", "tka2", "tka3", "tka4", "pu", "pbm", "pbm2", "ppu", "ppu2", "tka7", "tka8", "litinggris", "litinggris2", "tka9", "tka10", "tka11", "tka12", dan "tka122") menampilkan pembahasan ke siswa setelah soal itu dijawab.
 // Soal yang memuat rumus atau tabel boleh punya field opsional html dan optionsHtml (lihat questions-snbt.js).
 
 import { QUESTIONS as ING, PASSAGES as ING_PASSAGES } from "./questions-inggris.js";
@@ -24,6 +24,7 @@ import { QUESTIONS as TKA9, EXPLAIN_SISWA as TKA9_EXPLAIN } from "./questions-tk
 import { QUESTIONS as TKA10, EXPLAIN_SISWA as TKA10_EXPLAIN } from "./questions-tka-mat10.js";
 import { QUESTIONS as TKA11, EXPLAIN_SISWA as TKA11_EXPLAIN } from "./questions-tka-mat11.js";
 import { QUESTIONS as TKA12, EXPLAIN_SISWA as TKA12_EXPLAIN } from "./questions-tka-mat12.js";
+import { QUESTIONS as TKA122, EXPLAIN_SISWA as TKA122_EXPLAIN } from "./questions-tka-mat12-2.js";
 import { QUESTIONS as LIT, PASSAGES as LIT_PASSAGES, EXPLAIN_SISWA as LIT_EXPLAIN } from "./questions-lit-inggris.js";
 import { QUESTIONS as LIT2, PASSAGES as LIT2_PASSAGES, EXPLAIN_SISWA as LIT2_EXPLAIN } from "./questions-lit-inggris2.js";
 import { QUESTIONS as PBM, PASSAGES as PBM_PASSAGES, EXPLAIN_SISWA as PBM_EXPLAIN } from "./questions-pbm.js";
@@ -214,6 +215,15 @@ export const QUIZZES = {
     TKA12,
     {},
     TKA12_EXPLAIN
+  ),
+  // Pembahasan guru dan siswa sama: field explain tiap soal di questions-tka-mat12-2.js, diteruskan ke siswa lewat TKA122_EXPLAIN.
+  tka122: make(
+    "tka122",
+    "TKA Matematika 12.2",
+    "30 soal Latihan TKA Matematika SMP/MTs Kelas IX (pilihan ganda): notasi ilmiah, bilangan irasional, KPK, perpangkatan, perbandingan, soal cerita, SPLDV, fungsi, barisan, geometri (sudut, Pythagoras, kekongruenan, bangun ruang, transformasi), statistika, dan peluang. Pembahasan tampil setelah kamu menjawab.",
+    TKA122,
+    {},
+    TKA122_EXPLAIN
   ),
 };
 
