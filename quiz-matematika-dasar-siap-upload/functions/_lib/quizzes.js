@@ -3,7 +3,7 @@
 //   2) impor di sini, lalu tambahkan satu entri di QUIZZES dengan id singkat yang belum dipakai.
 // Id dipakai sebagai kunci di database, jadi jangan diubah setelah ada data siswa.
 // Parameter terakhir make() (studentExplain) opsional: peta nomor soal -> HTML pembahasan untuk siswa.
-// Quiz yang mengisinya (sekarang "ind", "snbt", "tka2", "tka3", "tka4", "pu", "pbm", "pbm2", "ppu", "ppu2", "tka7", "tka8", "litinggris", "litinggris2", "tka9", "tka10", "tka11", "tka12", "tka122", dan "tka14") menampilkan pembahasan ke siswa setelah soal itu dijawab.
+// Quiz yang mengisinya (sekarang "ind", "snbt", "tka2", "tka3", "tka4", "pu", "pbm", "pbm2", "ppu", "ppu2", "tka7", "tka8", "litinggris", "litinggris2", "tka9", "tka10", "tka11", "tka12", "tka122", "tka14", dan "tka15") menampilkan pembahasan ke siswa setelah soal itu dijawab.
 // Soal yang memuat rumus atau tabel boleh punya field opsional html dan optionsHtml (lihat questions-snbt.js).
 
 import { QUESTIONS as ING, PASSAGES as ING_PASSAGES } from "./questions-inggris.js";
@@ -26,6 +26,7 @@ import { QUESTIONS as TKA11, EXPLAIN_SISWA as TKA11_EXPLAIN } from "./questions-
 import { QUESTIONS as TKA12, EXPLAIN_SISWA as TKA12_EXPLAIN } from "./questions-tka-mat12.js";
 import { QUESTIONS as TKA122, EXPLAIN_SISWA as TKA122_EXPLAIN } from "./questions-tka-mat12-2.js";
 import { QUESTIONS as TKA14, EXPLAIN_SISWA as TKA14_EXPLAIN } from "./questions-tka-mat14.js";
+import { QUESTIONS as TKA15, EXPLAIN_SISWA as TKA15_EXPLAIN } from "./questions-tka-mat15.js";
 import { QUESTIONS as LIT, PASSAGES as LIT_PASSAGES, EXPLAIN_SISWA as LIT_EXPLAIN } from "./questions-lit-inggris.js";
 import { QUESTIONS as LIT2, PASSAGES as LIT2_PASSAGES, EXPLAIN_SISWA as LIT2_EXPLAIN } from "./questions-lit-inggris2.js";
 import { QUESTIONS as PBM, PASSAGES as PBM_PASSAGES, EXPLAIN_SISWA as PBM_EXPLAIN } from "./questions-pbm.js";
@@ -234,6 +235,15 @@ export const QUIZZES = {
     TKA14,
     {},
     TKA14_EXPLAIN
+  ),
+  // Pembahasan guru dan siswa sama: field explain tiap soal di questions-tka-mat15.js, diteruskan ke siswa lewat TKA15_EXPLAIN.
+  tka15: make(
+    "tka15",
+    "TKA Matematika 15",
+    "30 soal Latihan TKA Matematika SMP/MTs Kelas IX (pilihan ganda dan pernyataan pilih yang benar): operasi bilangan, KPK, pecahan, perpangkatan, persamaan dan pertidaksamaan, SPLDV, barisan, persamaan kuadrat, geometri dan pengukuran (bangun gabungan, skala, kesebangunan, bola, arah kapal), statistika, dan peluang. Pembahasan tampil setelah kamu menjawab.",
+    TKA15,
+    {},
+    TKA15_EXPLAIN
   ),
 };
 
